@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-24",
+  "track": "dsa",
+  "problem_id": "238",
+  "title": "Product of Array Except Self",
+  "problem_url": "https://leetcode.com/problems/product-of-array-except-self/",
+  "solution_path": "archive/2026/arrays-and-hashing/238-product-of-array-except-self/prefix_suffix.py"
+}
