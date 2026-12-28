@@ -2,6 +2,8 @@
 
 The DSA solutions live on the [`blind75` branch](https://github.com/TanishkaParekh/CalendarCoding27/tree/blind75/archive/2026/arrays-and-hashing). The original files and commits are also available in the [2026 repository snapshot](https://github.com/TanishkaParekh/CalendarCoding27/tree/91fd9a25f57dfc6c5dca10e3f1c1fd3cc1c42179).
 
+The [December 20–31 calendar](../../README.md#december-2031-2026) is on the main README. Two Sum, Contains Duplicate, and Valid Anagram were already recorded on December 14 in Git history. The ZIP also contains Group Anagrams without a confirmed practice date.
+
 | Problem | Solutions |
 | --- | --- |
 | 1 · Two Sum | [Brute force](https://github.com/TanishkaParekh/CalendarCoding27/blob/blind75/archive/2026/arrays-and-hashing/001-two-sum/brute_force.py), [dictionary](https://github.com/TanishkaParekh/CalendarCoding27/blob/blind75/archive/2026/arrays-and-hashing/001-two-sum/dictionary.py) |

@@ -15,6 +15,8 @@ from log_solution import LOG_DIR, TRACKS, git, iso_date, log_path, today_ist, va
 YEAR = 2027
 FIRST_DAY = date(YEAR, 1, 1)
 LAST_DAY = date(YEAR, 12, 31)
+DECEMBER_START = date(2026, 12, 20)
+DECEMBER_END = date(2026, 12, 31)
 START = '<!-- BEGIN GENERATED CALENDARS -->'
 END = '<!-- END GENERATED CALENDARS -->'
 DEFAULT_REPOSITORY = 'TanishkaParekh/CalendarCoding27'
@@ -26,7 +28,7 @@ def read_entries(root, ref_prefix, through):
         commit = git(root, 'rev-parse', '--verify', f'{ref_prefix}{branch}^{{commit}}').strip()
         files = set(git(root, 'ls-tree', '-r', '--name-only', '-z', commit).split('\0'))
         for path in sorted(files):
-            if not path.startswith(f'{LOG_DIR}/{YEAR}-') or not path.endswith('.json'):
+            if not path.startswith((f'{LOG_DIR}/2026-12-', f'{LOG_DIR}/{YEAR}-')) or not path.endswith('.json'):
                 continue
             try:
                 entry = json.loads(git(root, 'show', f'{commit}:{path}'))
@@ -34,7 +36,7 @@ def read_entries(root, ref_prefix, through):
                 if log_path(entry) != path:
                     raise ValueError('date and problem ID must match the log filename')
                 day = iso_date(entry['date'])
-                if day > through:
+                if not DECEMBER_START <= day <= through:
                     continue
                 if entry['solution_path'] not in files:
                     raise ValueError(f'solution missing from {branch}: {entry["solution_path"]}')
@@ -51,8 +53,32 @@ def solution_url(repository, track, entry):
     return f'https://github.com/{repository}/blob/{TRACKS[track][1]}/{quote(entry["solution_path"])}'
 
 
+def problem_links(repository, track, problems):
+    return '<br>'.join(
+        f'[{entry["problem_id"]}]({solution_url(repository, track, entry)})'
+        for entry in problems
+    )
+
+
+def render_december(repository, entries):
+    lines = [
+        '## December 20–31, 2026', '',
+        'December 24 uses the original solution commit dates in IST. '
+        'The [2026 archive](archive/2026/README.md) includes earlier practice and solution variants.', '',
+        '| December | DSA | SQL | Data Engineering |',
+        '| --- | --- | --- | --- |',
+    ]
+    for number in range(DECEMBER_START.day, DECEMBER_END.day + 1):
+        day = DECEMBER_START.replace(day=number)
+        tracks = entries.get(day, {})
+        cells = [f'{day.day} {calendar.day_abbr[day.weekday()]}']
+        cells.extend(problem_links(repository, track, tracks.get(track, [])) for track in TRACKS)
+        lines.append('| ' + ' | '.join(cells) + ' |')
+    return lines + ['']
+
+
 def render_calendars(repository, entries):
-    lines = []
+    lines = render_december(repository, entries)
     for track, (label, _) in TRACKS.items():
         lines.extend([f'## {label}', ''])
         for month in range(1, 13):
@@ -66,10 +92,7 @@ def render_calendars(repository, entries):
                 problems = []
                 for day in week:
                     day_entries = entries.get(day, {}).get(track, []) if day.month == month else []
-                    problems.append('<br>'.join(
-                        f'[{entry["problem_id"]}]({solution_url(repository, track, entry)})'
-                        for entry in day_entries
-                    ))
+                    problems.append(problem_links(repository, track, day_entries))
                 lines.extend(['| ' + ' | '.join(dates) + ' |', '| ' + ' | '.join(problems) + ' |'])
             lines.append('')
     return '\n'.join(lines)
@@ -103,7 +126,7 @@ def main():
         through = min(iso_date(args.through), LAST_DAY)
         if not re.fullmatch(r'[\w.-]+/[\w.-]+', args.repository, re.ASCII):
             raise ValueError('repository must be in owner/repository format')
-        entries = read_entries(root, args.ref_prefix, through) if through >= FIRST_DAY else {}
+        entries = read_entries(root, args.ref_prefix, through) if through >= DECEMBER_START else {}
         readme = root / 'README.md'
         original = readme.read_text(encoding='utf-8')
         if original.count(START) != 1 or original.count(END) != 1 or original.index(START) > original.index(END):

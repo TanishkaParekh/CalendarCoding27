@@ -1,6 +1,6 @@
 # Coding Calendar 2027
 
-[DSA](#dsa) · [SQL](#sql) · [Data Engineering](#data-engineering) · [2026 archive](archive/2026/README.md)
+[December 20–31, 2026](#december-2031-2026) · [2026 archive](archive/2026/README.md) · [DSA 2027](#dsa) · [SQL 2027](#sql) · [Data Engineering 2027](#data-engineering)
 
 Each calendar shows the problems practiced on that date in Indian Standard Time (IST). Problem numbers and IDs link to solutions on their practice branches. Dated notes appear under `daily/` as the year progresses.
 
@@ -19,6 +19,25 @@ The command writes a JSON file under `practice-log/YYYY-MM-DD/`. Log each proble
 The calendar workflow runs daily at 11:40 p.m. IST and can also be run from the Actions tab. It reads the published branch logs and refreshes `main` through the current IST date, including late entries and missed days.
 
 <!-- BEGIN GENERATED CALENDARS -->
+
+## December 20–31, 2026
+
+December 24 uses the original solution commit dates in IST. The [2026 archive](archive/2026/README.md) includes earlier practice and solution variants.
+
+| December | DSA | SQL | Data Engineering |
+| --- | --- | --- | --- |
+| 20 Sun |  |  |  |
+| 21 Mon |  |  |  |
+| 22 Tue |  |  |  |
+| 23 Wed |  |  |  |
+| 24 Thu | [238](https://github.com/TanishkaParekh/CalendarCoding27/blob/blind75/archive/2026/arrays-and-hashing/238-product-of-array-except-self/prefix_suffix.py)<br>[1961](https://github.com/TanishkaParekh/CalendarCoding27/blob/blind75/archive/2026/arrays-and-hashing/1961-check-if-string-is-a-prefix-of-array/incremental_concat.py) |  |  |
+| 25 Fri |  |  |  |
+| 26 Sat |  |  |  |
+| 27 Sun |  |  |  |
+| 28 Mon |  |  |  |
+| 29 Tue |  |  |  |
+| 30 Wed |  |  |  |
+| 31 Thu |  |  |  |
 
 ## DSA
 
