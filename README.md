@@ -4,14 +4,6 @@
 
 [![Blind 75](https://img.shields.io/badge/Blind%2075-24292f?style=flat-square&logo=github&logoColor=white)](https://github.com/TanishkaParekh/CalendarCoding27/tree/blind75) [![SQL 50](https://img.shields.io/badge/SQL%2050-24292f?style=flat-square&logo=github&logoColor=white)](https://github.com/TanishkaParekh/CalendarCoding27/tree/sql50) [![Data Engineering](https://img.shields.io/badge/Data%20Engineering-24292f?style=flat-square&logo=github&logoColor=white)](https://github.com/TanishkaParekh/CalendarCoding27/tree/data-engineering)
 
-## Blind 75
-
-Save each accepted LeetCode solution as `<number>.py` at the branch root. The [2026 archive](https://github.com/TanishkaParekh/CalendarCoding27/tree/main/archive/2026) lists earlier practice and alternate implementations.
-
-Use the [logging instructions](https://github.com/TanishkaParekh/CalendarCoding27#log-an-accepted-solution) to record a practice date.
-
-The calendar links to this branch?s work. Dot colors count distinct tracks across the whole repository. See the [main calendar](https://github.com/TanishkaParekh/CalendarCoding27#practice-calendar) for each day?s full practice log.
-
 <!-- BEGIN GENERATED CALENDARS -->
 
 ## Practice Calendar
