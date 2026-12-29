@@ -4,5 +4,5 @@
   "problem_id": "1961",
   "title": "Check If String Is a Prefix of Array",
   "problem_url": "https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/",
-  "solution_path": "archive/2026/arrays-and-hashing/1961-check-if-string-is-a-prefix-of-array/incremental_concat.py"
+  "solution_path": "1961.py"
 }

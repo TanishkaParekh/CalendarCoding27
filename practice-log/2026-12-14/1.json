@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-14",
+  "track": "dsa",
+  "problem_id": "1",
+  "title": "Two Sum",
+  "problem_url": "https://leetcode.com/problems/two-sum/",
+  "solution_path": "1.py",
+  "variants": [
+    "archive/2026/arrays-and-hashing/001-two-sum/brute_force.py"
+  ]
+}
