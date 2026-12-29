@@ -10,8 +10,8 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 TRACKS = {
-    'dsa': ('DSA', 'blind75'),
-    'sql': ('SQL', 'sql50'),
+    'dsa': ('Blind 75', 'blind75'),
+    'sql': ('SQL 50', 'sql50'),
     'data-engineering': ('Data Engineering', 'data-engineering'),
 }
 LOG_DIR = 'practice-log'
@@ -39,7 +39,7 @@ def git(root, *args):
 
 def validate(entry, track):
     fields = ('date', 'track', 'problem_id', 'title', 'problem_url', 'solution_path')
-    if not isinstance(entry, dict) or set(entry) != set(fields) or any(
+    if not isinstance(entry, dict) or not set(fields) <= entry.keys() <= {*fields, 'variants'} or any(
         not isinstance(entry[field], str) or not entry[field].strip()
         or any(ord(character) < 32 for character in entry[field])
         for field in fields
@@ -56,9 +56,30 @@ def validate(entry, track):
         character.isspace() for character in entry['problem_url']
     ):
         raise ValueError('problem URL must be an HTTP or HTTPS URL')
-    solution = PurePosixPath(entry['solution_path'])
-    if solution.is_absolute() or '..' in solution.parts or '\\' in entry['solution_path']:
-        raise ValueError('solution path must be relative to the repository')
+    variants = entry.get('variants', [])
+    if not isinstance(variants, list) or any(not isinstance(path, str) for path in variants):
+        raise ValueError('variants must be a list of solution paths')
+    paths = [entry['solution_path'], *variants]
+    if len(set(paths)) != len(paths):
+        raise ValueError('solution and variant paths must be distinct')
+    for path in paths:
+        relative = PurePosixPath(path)
+        if not relative.parts or relative.is_absolute() or '..' in relative.parts or relative.as_posix() != path or '\\' in path:
+            raise ValueError('solution and variant paths must be relative to the repository')
+
+
+def validate_layout(root, track, problem_id, path):
+    if track == 'data-engineering':
+        if path.parent != Path(problem_id) or path.stem != 'solution' or not path.suffix:
+            raise ValueError(f'place the Data Engineering solution at {problem_id}/solution.<ext>')
+        for name in ('question.md', 'approach.md'):
+            if not (root / path.parent / name).is_file():
+                raise ValueError(f'add {problem_id}/{name} before logging')
+    else:
+        extension = 'py' if track == 'dsa' else 'txt'
+        expected = f'{problem_id}.{extension}'
+        if path != Path(expected):
+            raise ValueError(f'place the solution at {expected} in the repository root')
 
 
 def log_path(entry):
@@ -86,6 +107,7 @@ def main():
     parser.add_argument('title')
     parser.add_argument('problem_url')
     parser.add_argument('solution_path', type=Path, help='path from your current directory')
+    parser.add_argument('--variant', type=Path, action='append', default=[], help='additional solution file for the same problem')
     parser.add_argument('--date', default=today_ist().isoformat(), help='practice date in IST (YYYY-MM-DD)')
     args = parser.parse_args()
     try:
@@ -99,11 +121,18 @@ def main():
         problem_id = args.problem_id.strip().upper()
         if re.fullmatch(r'[0-9]+', problem_id):
             problem_id = problem_id.lstrip('0') or '0'
+        relative = path.relative_to(root)
+        validate_layout(root, args.track, problem_id, relative)
         entry = dict(
             date=args.date, track=args.track, problem_id=problem_id,
             title=args.title.strip(), problem_url=args.problem_url.strip(),
-            solution_path=path.relative_to(root).as_posix(),
+            solution_path=relative.as_posix(),
         )
+        if args.variant:
+            variants = [variant.resolve(strict=True) for variant in args.variant]
+            if any(not variant.is_file() for variant in variants):
+                raise ValueError('variant paths must point to files')
+            entry['variants'] = [variant.relative_to(root).as_posix() for variant in variants]
         validate(entry, args.track)
         destination = log_path(entry)
         content = json.dumps(entry, ensure_ascii=False, indent=2) + '\n'
