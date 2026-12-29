@@ -35,7 +35,7 @@ December 24 uses the original solution commit dates in IST. The [2026 archive](a
 | 26 Sat |  |  |  |
 | 27 Sun |  |  |  |
 | 28 Mon |  |  |  |
-| 29 Tue |  |  |  |
+| 29 Tue |  | [1068](https://github.com/TanishkaParekh/CalendarCoding27/blob/sql50/SQL50/1068-product-sales-analysis-i.sql)<br>[1148](https://github.com/TanishkaParekh/CalendarCoding27/blob/sql50/SQL50/1148-article-views-i.sql)<br>[1378](https://github.com/TanishkaParekh/CalendarCoding27/blob/sql50/SQL50/1378-replace-employee-id-with-the-unique-identifier.sql)<br>[1683](https://github.com/TanishkaParekh/CalendarCoding27/blob/sql50/SQL50/1683-invalid-tweets.sql) |  |
 | 30 Wed |  |  |  |
 | 31 Thu |  |  |  |
 
