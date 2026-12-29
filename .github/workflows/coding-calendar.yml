@@ -26,9 +26,21 @@ jobs:
         shell: bash
         env:
           CALENDAR_REPOSITORY: ${{ github.repository }}
+          PYTHONDONTWRITEBYTECODE: '1'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          practice_branches=(blind75 sql50 data-engineering)
+          worktrees=$(mktemp -d)
+
+          remove_worktrees() {
+            for branch in "${practice_branches[@]}"; do
+              if [[ -d "$worktrees/$branch" ]]; then
+                git worktree remove --force "$worktrees/$branch"
+              fi
+            done
+          }
+          trap 'remove_worktrees; rmdir "$worktrees"' EXIT
 
           for attempt in 1 2 3; do
             git fetch --atomic --no-tags origin \
@@ -37,18 +49,36 @@ jobs:
               +refs/heads/sql50:refs/remotes/origin/sql50 \
               +refs/heads/data-engineering:refs/remotes/origin/data-engineering
             git reset --hard origin/main
-            python3 render_calendar.py --repository "$CALENDAR_REPOSITORY"
+            for branch in "${practice_branches[@]}"; do
+              git worktree add --detach "$worktrees/$branch" "origin/$branch"
+            done
+            python3 render_calendar.py --repository "$CALENDAR_REPOSITORY" --worktrees "$worktrees"
             git add -- README.md
             if [[ -d daily ]]; then
               git add -- daily/
             fi
-            if git diff --cached --quiet; then
+            changed=0
+            if ! git diff --cached --quiet; then
+              git commit -m 'Refresh coding calendar'
+              changed=1
+            fi
+            refspecs=(HEAD:refs/heads/main)
+            for branch in "${practice_branches[@]}"; do
+              tree="$worktrees/$branch"
+              git -C "$tree" add -- README.md
+              if ! git -C "$tree" diff --cached --quiet; then
+                git -C "$tree" commit -m 'Refresh practice calendar'
+                changed=1
+              fi
+              refspecs+=("$(git -C "$tree" rev-parse HEAD):refs/heads/$branch")
+            done
+            if [[ $changed == 0 ]]; then
               exit 0
             fi
-            git commit -m 'Refresh Coding Calendar 2027'
-            if git push origin HEAD:refs/heads/main; then
+            if git push --atomic origin "${refspecs[@]}"; then
               exit 0
             fi
+            remove_worktrees
             echo "Push attempt $attempt failed. Refreshing from origin before retrying."
           done
           exit 1
