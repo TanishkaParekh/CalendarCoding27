@@ -8,7 +8,7 @@
 
 ## Practice Calendar
 
-<details open>
+<details>
 <summary>December 2026</summary>
 
 | Sunday | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday |
@@ -19,7 +19,7 @@
 
 </details>
 
-<details>
+<details open>
 <summary>January 2027</summary>
 
 | Sunday | Monday | Tuesday | Wednesday | Thursday | Friday | Saturday |
